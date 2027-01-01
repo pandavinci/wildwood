@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Starts a real game server without a window, with only Wildwood loaded. Run it from the folder wildwood:
+    VINTAGE_STORY=/path/to/game dotnet test atlas-tests -c Release (add: -l "console;verbosity=detailed")
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>annotations</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+
+  <!-- Without these files, CityScenarios is skipped. The same names are in CityScenarios.cs and make-city-world.sh. -->
+  <PropertyGroup Condition="!Exists('../testmods/cities.vcdbs') Or !Exists('../testmods/AtlasWorlds_0.25.0.zip') Or !Exists('../../atlas/data/Mods/BetterRuinsv0.6.6.zip') Or !Exists('../../forgotten-cities/forgottencities-0.8.0.zip') Or !Exists('../../river-bridges/riverbridges-0.2.0.zip') Or !Exists('../../atlas/data/Mods/placeonslabs_1.2.0.zip') Or !Exists('../../atlas/data/Mods/terrainslabs_1.0.17.zip') Or !Exists('../../moss-on-slabs/mossonslabs-0.1.2.zip')">
+    <DefineConstants>$(DefineConstants);CITY_FILES_MISSING</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Without this mod of another author, FireflyScenarios is skipped. Its licence forbids sharing it, so it is not in git. -->
+  <PropertyGroup Condition="!Exists('../testmods/Fireflies-2.0.zip')">
+    <DefineConstants>$(DefineConstants);FIREFLIES_MISSING</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Pixnop.Atlas.XUnit" Version="0.16.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Copied on purpose, together with its .pdb file. The game's log needs that file to start. -->
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../mod/Wildwood.csproj">
+      <AtlasMod>true</AtlasMod>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>

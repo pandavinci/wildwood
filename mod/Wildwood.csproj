@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Allows "Block?" for "a block or nothing". -->
+    <Nullable>annotations</Nullable>
+    <AssemblyName>Wildwood</AssemblyName>
+    <RootNamespace>Wildwood</RootNamespace>
+    <!-- Folder with the game's own files, from the environment variable VINTAGE_STORY. The build only reads from it. -->
+    <GameFolder>$(VINTAGE_STORY)</GameFolder>
+    <!-- Put the finished DLL straight into bin/Release, without a net10.0 folder. -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Private=false means: do not copy the game's DLLs into the mod. -->
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(GameFolder)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Needed for chiselled blocks, for example the tree roots. -->
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(GameFolder)/Mods/VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(GameFolder)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Harmony changes methods of the game while it runs. It comes with the game. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(GameFolder)/Lib/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- One clear message instead of hundreds of errors about missing types. -->
+  <Target Name="CheckGameFolder" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameFolder)/VintagestoryAPI.dll')" Text="Set the environment variable VINTAGE_STORY to the folder of the game, the one with VintagestoryAPI.dll. It is now '$(GameFolder)'." />
+  </Target>
+
+</Project>

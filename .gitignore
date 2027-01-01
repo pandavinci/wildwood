@@ -1,0 +1,7 @@
+# Files that the build creates. They can always be made again from the source code.
+bin/
+obj/
+*.zip
+
+# Mods of other authors, only used for testing.
+testmods/

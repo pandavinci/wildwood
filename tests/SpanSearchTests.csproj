@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Test the real source files. They do not need any game DLL. -->
+    <Compile Include="../mod/SpanSearch.cs" />
+    <Compile Include="../mod/BridgeMemory.cs" />
+    <Compile Include="../mod/RockFormation.cs" />
+    <Compile Include="../mod/UprootedTree.cs" />
+    <Compile Include="../mod/RootPlate.cs" />
+    <Compile Include="../mod/BoulderMoss.cs" />
+    <Compile Include="../mod/CellGrid.cs" />
+    <Compile Include="../mod/ForestKind.cs" />
+    <Compile Include="../mod/Monolith.cs" />
+    <Compile Include="../mod/MonolithSites.cs" />
+    <Compile Include="../mod/StoneStyles.cs" />
+    <Compile Include="../mod/StoneOutline.cs" />
+    <Compile Include="../mod/NaturalStone.cs" />
+    <Compile Include="../mod/ColossalMonolith.cs" />
+    <Compile Include="../mod/ColossalSites.cs" />
+    <Compile Include="../mod/GiantStump.cs" />
+    <Compile Include="../mod/StumpSites.cs" />
+    <Compile Include="../mod/DenShape.cs" />
+    <Compile Include="../mod/PondShape.cs" />
+    <Compile Include="../mod/PondFeatures.cs" />
+    <Compile Include="../mod/RockFormations.cs" />
+    <Compile Include="../mod/WaterBody.cs" />
+    <Compile Include="../mod/SunkenWood.cs" />
+    <Compile Include="../mod/WaterPlan.cs" />
+    <Compile Include="../mod/Sculpture.cs" />
+    <Compile Include="../mod/SmallBoulder.cs" />
+    <Compile Include="../mod/AncientTree.cs" />
+    <Compile Include="../mod/StoneRoots.cs" />
+    <Compile Include="../mod/HollowTrunk.cs" />
+    <Compile Include="../mod/HollowTrunkFloor.cs" />
+    <Compile Include="../mod/HollowTrunkSites.cs" />
+    <Compile Include="../mod/MagicalPlan.cs" />
+    <Compile Include="../mod/MagicalPondSites.cs" />
+    <Compile Include="../mod/FireflyRules.cs" />
+    <Compile Include="../mod/HumanTraces.cs" />
+    <Compile Include="../mod/Shares.cs" />
+    <Compile Include="../mod/WildwoodConfig.cs" />
+  </ItemGroup>
+
+</Project>
